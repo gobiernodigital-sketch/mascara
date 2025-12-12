@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacitación: Trabajo en Equipo y Comunicación Asertiva</title>
+    <!-- Carga de Bootstrap y Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts: Roboto y Montserrat para un look más robusto -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Variables de Color - Paleta "Robusta" y Profesional */
+        :root {
+            /* Azul muy oscuro y sólido para la base */
+            --primary-color: #0f172a; 
+            /* Azul acero para elementos secundarios */
+            --secondary-color: #334155; 
+            /* Naranja quemado para llamadas a la acción (alto contraste) */
+            --accent-color: #ea580c; 
+            /* Fondo gris azulado muy suave */
+            --bg-color: #f1f5f9;
+            /* Verde esmeralda para éxito */
+            --success-color: #059669; 
+            /* Ámbar para advertencias */
+            --warning-color: #d97706;
+            --text-dark: #1e293b;
+            --text-light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        /* Sección Principal (Hero) */
+        .hero-section {
+            /* Fondo con superposición oscura y una imagen de equipo colaborando */
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(51, 65, 85, 0.9) 100%), url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0 120px 0; /* Extra padding bottom for overlap effect */
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+            margin-bottom: -60px; /* Pull content up */
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #cbd5e1;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Estilo de Tarjetas de Módulo - Más sólidas */
+        .module-card {
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 16px;
+            overflow: visible; /* Permitir elementos flotantes */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            height: 100%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        
+        .module-card:hover:not(.locked) {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border-color: var(--accent-color);
+        }
+
+        .module-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 16px 16px 0 0;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        /* Patrón sutil en el header */
+        .module-header::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 10px, transparent 10px, transparent 20px);
+            z-index: 0;
+        }
+
+        .module-header i, .module-header h3 {
+            position: relative;
+            z-index: 1;
+        }
+
+        .module-title {
+            margin-top: 15px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        
+        .module-body {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .module-text {
+            font-size: 1.05rem;
+            margin-bottom: 25px;
+            color: #475569;
+            line-height: 1.6;
+            text-align: center;
+        }
+        
+        /* Indicadores Flotantes */
+        .module-number {
+            position: absolute;
+            top: -20px;
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-color), #c2410c);
+            color: white;
+            border-radius: 12px; /* Cuadrado redondeado para look más técnico */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            z-index: 10;
+            border: 4px solid white;
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 15px; right: 15px; /* Movido a la esquina superior derecha */
+            left: auto; transform: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 1;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-available { background-color: rgba(255, 255, 255, 0.2); border: 1px solid rgba(255,255,255,0.4); color: white; }
+        .badge-locked { background-color: rgba(0, 0, 0, 0.2); color: #cbd5e1; }
+        .badge-completed { background-color: var(--success-color); color: white; }
+
+        /* Contenedor de Miniatura */
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+            border: 1px solid #e2e8f0;
+            group: hover;
+        }
+
+        .video-thumbnail-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .module-card:hover .video-thumbnail-container img {
+            transform: scale(1.05);
+        }
+
+        .video-play-icon {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            color: white;
+            filter: drop-shadow(0 4px 3px rgba(0,0,0,0.5));
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .module-card:hover .video-play-icon {
+            transform: translate(-50%, -50%) scale(1.1);
+            color: var(--accent-color);
+        }
+
+        /* Botones Sólidos y Grandes */
+        .btn-module {
+            width: 100%;
+            padding: 14px 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 0 #020617; /* Sombra sólida para efecto 3D */
+        }
+
+        .btn-primary-custom:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #020617;
+        }
+        
+        .btn-primary-custom:active {
+            transform: translateY(2px);
+            box-shadow: 0 0 0 #020617;
+        }
+        
+        /* Botón Éxito */
+        .btn-success-custom {
+            background-color: var(--success-color);
+            border: none;
+            color: white;
+            box-shadow: 0 4px 0 #065f46;
+        }
+        
+        /* Estados Bloqueados */
+        .module-card.locked {
+            filter: grayscale(100%);
+            opacity: 0.7;
+            pointer-events: none; /* Bloqueo total de interacción */
+        }
+        
+        .module-card.locked .module-number {
+            background: #94a3b8;
+            border-color: #e2e8f0;
+        }
+
+        /* Barra de Progreso Robusta */
+        .progress-container {
+            background-color: #e2e8f0;
+            border-radius: 50px;
+            height: 25px;
+            margin-bottom: 40px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 2; /* Encima del hero clip-path */
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-color), #f97316);
+            font-weight: 600;
+            line-height: 25px;
+        }
+
+        .info-box {
+            background-color: white;
+            border-left: 5px solid var(--accent-color);
+            padding: 30px;
+            border-radius: 8px;
+            margin-bottom: 50px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-section {
+            padding-top: 20px;
+            padding-bottom: 60px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #0f172a;
+            border-top: 4px solid var(--accent-color);
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0 100px 0;
+            }
+            .hero-title { font-size: 2.2rem; }
+            .module-card { margin-top: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="logo-container mb-4">
+                <!-- Logo con borde blanco para resaltar sobre fondo oscuro -->
+                <img src="https://i.ibb.co/7t3wNFjN/ESCUDO-nocaima-300x300.png" alt="Logo Alcaldía de Nocaima" class="shadow-lg bg-white p-1" style="max-height: 100px; border-radius: 12px;">
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title">TRABAJO EN EQUIPO Y<br>COMUNICACIÓN ASERTIVA</h1>
+                <p class="hero-subtitle">Fortaleciendo las habilidades para construir sinergias, resolver conflictos y alcanzar metas comunes con eficacia.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="content-section">
+        <div class="container">
+            <!-- Barra de Progreso -->
+            <div class="progress-container">
+                <div class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0% Completado</div>
+            </div>
+            
+            <!-- Instrucciones -->
+            <div class="info-box">
+                <h4 class="text-dark mb-3"><i class="bi bi-shield-check text-primary me-2"></i> Ruta de Aprendizaje</h4>
+                <p class="mb-0 text-secondary">Para obtener su certificación de participación, complete la secuencia obligatoria: primero visualice el <strong>Material Audiovisual</strong> para desbloquear el acceso al <strong>Taller Práctico y Evaluación</strong>.</p>
+            </div>
+            
+            <div class="row g-5 justify-content-center">
+                
+                <!-- Módulo 1: Video -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="module-card" id="module-1">
+                        <div class="module-number">1</div>
+                        <div class="status-badge badge-available">Disponible</div>
+                        
+                        <div class="module-header">
+                            <i class="bi bi-collection-play-fill" style="font-size: 3.5rem;"></i>
+                            <h3 class="module-title">Fundamentos Visuales</h3>
+                        </div>
+                        
+                        <div class="module-body">
+                            <p class="module-text">Video formativo sobre las claves de la comunicación asertiva y dinámicas de grupo efectivas.</p>
+                            
+                            <!-- Miniatura Video: ID 1fBUy16Ckws -->
+                            <a href="javascript:void(0)" class="text-decoration-none w-100" id="thumbnail-link-1">
+                                <div class="video-thumbnail-container">
+                                    <img src="https://img.youtube.com/vi/1fBUy16Ckws/maxresdefault.jpg" alt="Miniatura Video Trabajo en Equipo" onerror="this.src='https://placehold.co/1280x720/0f172a/FFF?text=Video+Educativo'">
+                                    <i class="bi bi-play-circle-fill video-play-icon"></i>
+                                </div>
+                            </a>
+
+                            <button type="button" class="btn btn-primary-custom btn-module" id="btn-module-1">
+                                <i class="bi bi-play-fill me-2"></i> Iniciar Video
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Módulo 2: Mapa y Quiz -->
+                <div class="col-md-6 col-lg-5">
+                    <div class="module-card locked" id="module-2">
+                        <div class="module-number">2</div>
+                        <div class="status-badge badge-locked">Bloqueado</div>
+                        
+                        <div class="module-header">
+                            <i class="bi bi-diagram-2-fill" style="font-size: 3.5rem;"></i>
+                            <h3 class="module-title">Taller Interactivo</h3>
+                        </div>
+                        
+                        <div class="module-body">
+                            <p class="module-text">Explore el mapa mental interactivo y valide sus conocimientos mediante la evaluación final.</p>
+                            
+                            <!-- Placeholder visual para Módulo 2 -->
+                            <div class="video-thumbnail-container bg-light d-flex align-items-center justify-content-center border-0">
+                                <i class="bi bi-lock-fill text-secondary" style="font-size: 3rem; opacity: 0.5;"></i>
+                            </div>
+
+                            <button type="button" class="btn btn-secondary btn-module" id="btn-module-2" disabled>
+                                <i class="bi bi-lock-fill me-2"></i> Requiere Módulo 1
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer mt-auto py-4">
+        <div class="container text-center">
+            <h5 class="text-white mb-2">Alcaldía Municipal de Nocaima</h5>
+            <p class="mb-0 small opacity-75">Secretaría de Planeación y Desarrollo Institucional - Área de TICS &copy; 2025</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Configuración de Módulos
+            const modules = [
+                { id: 1, completed: false, title: "Video Formativo" },
+                { id: 2, completed: false, title: "Evaluación Final" }
+            ];
+            
+            // Enlaces actualizados
+            const URL_MODULE_1 = 'https://youtu.be/1fBUy16Ckws'; 
+            const URL_MODULE_2 = 'https://gobiernodigital-sketch.github.io/casertiva/';
+
+            // Referencias DOM
+            const btnMod1 = document.getElementById('btn-module-1');
+            const thumbMod1 = document.getElementById('thumbnail-link-1');
+            const btnMod2 = document.getElementById('btn-module-2');
+            const mod2Card = document.getElementById('module-2');
+            const progressBar = document.querySelector('.progress-bar');
+
+            // --- LÓGICA PRINCIPAL ---
+
+            // Acción Módulo 1 (Video)
+            function activateModule1() {
+                // 1. Abrir Video
+                window.open(URL_MODULE_1, '_blank');
+                
+                // 2. Marcar completado
+                if (!modules[0].completed) {
+                    modules[0].completed = true;
+                    updateUIState();
+                    showNotification('¡Módulo de Video Completado! Acceso a Evaluación desbloqueado.', 'success');
+                }
+            }
+
+            // Listeners Módulo 1
+            btnMod1.addEventListener('click', activateModule1);
+            thumbMod1.addEventListener('click', activateModule1);
+
+            // Acción Módulo 2 (Evaluación)
+            btnMod2.addEventListener('click', () => {
+                if (!modules[0].completed) return; // Seguridad extra
+                
+                window.open(URL_MODULE_2, '_blank');
+                
+                if (!modules[1].completed) {
+                    modules[1].completed = true;
+                    updateUIState();
+                    showNotification('¡Capacitación Finalizada con Éxito!', 'success');
+                }
+            });
+
+            // Función centralizada de actualización de UI
+            function updateUIState() {
+                // Calcular progreso
+                const completedCount = modules.filter(m => m.completed).length;
+                const percent = (completedCount / modules.length) * 100;
+                
+                // Actualizar Barra
+                progressBar.style.width = `${percent}%`;
+                progressBar.textContent = `${Math.round(percent)}% Completado`;
+                progressBar.setAttribute('aria-valuenow', percent);
+
+                // --- ESTADO MÓDULO 1 ---
+                if (modules[0].completed) {
+                    const card1 = document.getElementById('module-1');
+                    const badge1 = card1.querySelector('.status-badge');
+                    
+                    // Cambiar visualmente a completado pero mantener accesible si quieren ver el video de nuevo
+                    btnMod1.className = 'btn btn-success-custom btn-module';
+                    btnMod1.innerHTML = '<i class="bi bi-check-lg me-2"></i> Visto (Ver de nuevo)';
+                    badge1.className = 'status-badge badge-completed';
+                    badge1.textContent = 'Completado';
+                    
+                    // DESBLOQUEAR MÓDULO 2
+                    unlockModule2();
+                }
+
+                // --- ESTADO MÓDULO 2 ---
+                if (modules[1].completed) {
+                    const badge2 = mod2Card.querySelector('.status-badge');
+                    
+                    btnMod2.className = 'btn btn-success-custom btn-module';
+                    btnMod2.innerHTML = '<i class="bi bi-check-all me-2"></i> Evaluación Finalizada';
+                    badge2.className = 'status-badge badge-completed';
+                    badge2.textContent = 'Certificado';
+                }
+            }
+
+            function unlockModule2() {
+                mod2Card.classList.remove('locked');
+                
+                const badge2 = mod2Card.querySelector('.status-badge');
+                badge2.className = 'status-badge badge-available';
+                badge2.textContent = 'Disponible';
+                
+                // Actualizar botón
+                btnMod2.disabled = false;
+                btnMod2.className = 'btn btn-primary-custom btn-module';
+                btnMod2.innerHTML = '<i class="bi bi-pencil-square me-2"></i> Iniciar Evaluación';
+                
+                // Actualizar icono visual del placeholder
+                const iconContainer = mod2Card.querySelector('.video-thumbnail-container i');
+                if(iconContainer) {
+                    iconContainer.className = 'bi bi-unlock-fill text-primary';
+                    iconContainer.style.opacity = '1';
+                }
+            }
+
+            // Sistema de Notificaciones
+            function showNotification(msg, type) {
+                const toast = document.createElement('div');
+                toast.style.cssText = `
+                    position: fixed; top: 20px; right: 20px; z-index: 1050;
+                    background: ${type === 'success' ? 'var(--success-color)' : 'var(--primary-color)'};
+                    color: white; padding: 15px 25px; border-radius: 8px;
+                    box-shadow: 0 10px 30px rgba(0,0,0,0.2); font-weight: 500;
+                    transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                    display: flex; align-items: center; gap: 10px;
+                `;
+                toast.innerHTML = `<i class="bi bi-bell-fill"></i> <span>${msg}</span>`;
+                
+                document.body.appendChild(toast);
+                
+                // Animar entrada
+                requestAnimationFrame(() => { toast.style.transform = 'translateX(0)'; });
+                
+                // Eliminar
+                setTimeout(() => {
+                    toast.style.transform = 'translateX(120%)';
+                    setTimeout(() => toast.remove(), 500);
+                }, 4000);
+            }
+            
+            // Animación inicial de entrada
+            setTimeout(() => {
+                document.getElementById('module-1').style.opacity = '0';
+                document.getElementById('module-2').style.opacity = '0';
+                
+                // Fade in
+                const fade = (el, delay) => {
+                    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    el.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    }, delay);
+                };
+                
+                fade(document.getElementById('module-1'), 100);
+                fade(document.getElementById('module-2'), 300);
+            }, 100);
+        });
+    </script>
+</body>
+</html>
